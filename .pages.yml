@@ -1,0 +1,47 @@
+media:
+  input: assets/blog
+  output: /assets/blog
+
+content:
+  - name: posts
+    label: Blog Posts
+    type: collection
+    path: content/posts
+    filename: "{primary}.md"
+    view:
+      fields: [title, date, category]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Blog Title
+        type: string
+        required: true
+
+      - name: description
+        label: SEO Description
+        type: text
+
+      - name: image
+        label: Featured Image
+        type: image
+
+      - name: author
+        label: Author Name
+        type: string
+
+      - name: date
+        label: Publish Date
+        type: date
+        required: true
+
+      - name: category
+        label: Category
+        type: string
+
+      - name: body
+        label: Blog Content
+        type: rich-text
